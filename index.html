@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Aashna</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ffafbd;
+            --secondary-pink: #ffc3a0;
+            --text-dark: #4a4a4a;
+            --accent-red: #ff4b2b;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink));
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Background Photo Slider */
+        .photo-slider {
+            position: fixed;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            width: 200%; /* Enough for seamless loop */
+            display: none; /* Hidden until DOB verified */
+            gap: 20px;
+            z-index: 1;
+            animation: scroll 30s linear infinite;
+        }
+
+        .photo-slider img {
+            height: 400px;
+            width: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            opacity: 0.6;
+            filter: grayscale(20%);
+        }
+
+        @keyframes scroll {
+            0% { transform: translate(0, -50%); }
+            100% { transform: translate(-50%, -50%); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; color: var(--text-dark); font-size: 2.5rem; margin-bottom: 20px; }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            min-width: 120px;
+            transition: transform 0.2s;
+        }
+
+        .btn-primary { background: var(--accent-red); color: white; }
+        #noBtn { background: white; color: var(--text-dark); position: absolute; transition: left 0.2s ease, top 0.2s ease; }
+
+        input[type="date"] {
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+        }
+
+        #proposal-section, #celebration-section { display: none; }
+        .bouquet { font-size: 60px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="photo-slider" id="bgSlider">
+        <img src="https://drive.google.com/thumbnail?id=1szcYWXVvQWi8m_pqZC29d2ogpTcDdv8R&sz=w1000" alt="Us 1">
+        <img src="https://drive.google.com/thumbnail?id=1-7Xe1vk5cBQGaHCpqGIbKn7BdY3Wv1W-&sz=w1000" alt="Us 2">
+        <img src="https://drive.google.com/thumbnail?id=1p3MX92P3ftfL3peidqJX74brm7i3mkH1&sz=w1000" alt="Us 3">
+        <img src="https://drive.google.com/thumbnail?id=1epxJZ159ajfuC__XJxqxDDGTknLhDxbA&sz=w1000" alt="Us 4">
+        <img src="https://drive.google.com/thumbnail?id=1RTEdvNafJJjGhlFUHyhHgwI5CZoDafWw&sz=w1000" alt="Us 5">
+        
+        <img src="https://drive.google.com/thumbnail?id=1szcYWXVvQWi8m_pqZC29d2ogpTcDdv8R&sz=w1000" alt="Us 1">
+        <img src="https://drive.google.com/thumbnail?id=1-7Xe1vk5cBQGaHCpqGIbKn7BdY3Wv1W-&sz=w1000" alt="Us 2">
+        <img src="https://drive.google.com/thumbnail?id=1p3MX92P3ftfL3peidqJX74brm7i3mkH1&sz=w1000" alt="Us 3">
+        <img src="https://drive.google.com/thumbnail?id=1epxJZ159ajfuC__XJxqxDDGTknLhDxbA&sz=w1000" alt="Us 4">
+        <img src="https://drive.google.com/thumbnail?id=1RTEdvNafJJjGhlFUHyhHgwI5CZoDafWw&sz=w1000" alt="Us 5">
+    </div>
+
+    <div id="auth-section" class="glass-card">
+        <h1>Welcome</h1>
+        <p>Please enter your birthday to continue:</p>
+        <input type="date" id="dobInput">
+        <br>
+        <button class="btn btn-primary" onclick="checkDOB()">Verify</button>
+    </div>
+
+    <div id="proposal-section" class="glass-card">
+        <div class="bouquet">💐</div>
+        <h1>Aashna Jose Alappattu</h1>
+        <p>Hi Ms.Alappattu, this is ur gorjus husband speaking: first off UUMMMMAAAAAAA, You're the best thing thats happened to me, the shawarma to my pickles and the alfahm to my mandhi. Will you be my Valentine? (includes making me suffocate again hehe)</p>
+        <div style="height: 60px; margin-top: 20px;">
+            <button id="yesBtn" class="btn btn-primary" onclick="showLove()">Yes!</button>
+            <button id="noBtn" class="btn">No</button>
+        </div>
+    </div>
+
+    <div id="celebration-section" class="glass-card">
+        <h1>Yayyyyy! ❤️</h1>
+        <p>Its a date then (13th coz we dont wanna be sus)</p>
+    </div>
+
+    <script>
+        function checkDOB() {
+            const dob = document.getElementById('dobInput').value;
+            if (dob === '2004-01-27') {
+                document.getElementById('auth-section').style.display = 'none';
+                document.getElementById('bgSlider').style.display = 'flex';
+                document.getElementById('proposal-section').style.display = 'block';
+            }
+        }
+
+        const noBtn = document.getElementById('noBtn');
+        document.addEventListener('mousemove', (e) => {
+            const rect = noBtn.getBoundingClientRect();
+            const dist = Math.hypot(e.clientX - (rect.left + rect.width/2), e.clientY - (rect.top + rect.height/2));
+
+            if (dist < 100) {
+                const x = Math.random() * (window.innerWidth - 150);
+                const y = Math.random() * (window.innerHeight - 50);
+                noBtn.style.left = x + 'px';
+                noBtn.style.top = y + 'px';
+            }
+        });
+
+        function showLove() {
+            document.getElementById('proposal-section').style.display = 'none';
+            document.getElementById('celebration-section').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
